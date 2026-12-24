@@ -1,0 +1,14 @@
+.notification-bell{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:700}
+.notification-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.5rem;height:1.5rem;padding:0 .35rem;border-radius:1rem;background:#ffd60a;color:#00152b;font-size:.8rem}
+.notification-list{display:grid;gap:1rem;margin-top:1.5rem}
+
+.cms-topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;padding:0 0 1rem;border-bottom:1px solid #d7e0e9}
+.cms-topbar>span{font-size:.85rem;font-weight:600;color:#52657b}
+.cms-topbar .notification-bell{padding:.55rem .8rem;border:1px solid #cad6e2;border-radius:2rem;color:#062341;background:#fff;white-space:nowrap}
+.cms-topbar .notification-bell:hover,.cms-topbar .notification-bell:focus-visible{border-color:#8a6900}
+.sidebar-user-actions{flex-wrap:wrap}
+
+.notification-bell{position:relative;justify-content:center;width:2.75rem;height:2.75rem;padding:0!important;flex:none}
+.notification-bell .notification-count{position:absolute;top:-.3rem;right:-.3rem;min-width:1.2rem;height:1.2rem;padding:0 .25rem;font-size:.7rem;border:1px solid #fff}
+.notification-count[hidden]{display:none!important}
+.cms-topbar .notification-bell{padding:0!important}

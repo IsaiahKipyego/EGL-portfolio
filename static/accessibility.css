@@ -1,0 +1,27 @@
+.a11y-launch{position:fixed;right:20px;bottom:20px;z-index:30;display:grid;place-items:center;width:50px;height:50px;border:2px solid var(--gold);border-radius:50%;background:var(--blue);color:white;box-shadow:0 4px 18px #0004}
+.a11y-launch svg{width:27px;height:27px}
+.a11y-dialog{position:fixed;inset:auto 20px 82px auto;margin:0;width:min(390px,calc(100vw - 32px));max-height:min(680px,calc(100dvh - 105px));padding:0;border:1px solid #cbd5e1;border-radius:16px;overflow:auto;background:#f1f5f9;color:#1e293b;box-shadow:0 12px 40px #0004;font:16px/1.4 "Segoe UI",Arial,sans-serif;z-index:40}
+.a11y-dialog::backdrop{background:#0003}
+.a11y-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 17px;background:var(--blue);color:white;z-index:1}
+.a11y-header strong{font-size:19px}
+.a11y-header button,.a11y-size button{border:0;border-radius:50%;width:32px;height:32px;background:var(--gold);color:var(--navy);font-weight:700}
+.a11y-body{padding:16px}
+.a11y-body h3{font:700 14px/1.3 "Segoe UI",Arial,sans-serif;letter-spacing:.04em;margin:16px 0 9px;color:#334155}
+.a11y-size{display:flex;align-items:center;justify-content:space-between;padding:12px;background:white;border:1px solid #dbe3ec;border-radius:10px;gap:8px}
+.a11y-size output{font-weight:700;min-width:45px;text-align:center}
+.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-grid button,.a11y-reset{padding:11px 8px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:#1e293b;font:600 13px/1.3 "Segoe UI",Arial,sans-serif}
+.a11y-grid button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--gold)}
+.a11y-reset{width:100%;margin-top:14px}
+.a11y-headings :is(h1,h2,h3,h4){outline:2px solid #d97706!important;outline-offset:3px}
+.a11y-links a{text-decoration:underline!important;outline:1px dashed #d97706!important;outline-offset:2px}
+.a11y-reading body,.a11y-reading main{font-family:Verdana,Arial,sans-serif!important}
+.a11y-spacing main,.a11y-spacing main *{letter-spacing:.09em!important;word-spacing:.12em!important}
+.a11y-contrast :is(main,header,footer,.topbar) :is(p,h1,h2,h3,h4,a,span,blockquote){color:inherit}
+.a11y-contrast :is(main,header,footer,.topbar){background:#000!important;color:#fff!important}
+.a11y-contrast :is(main,header,footer) :is(.card,.quote-content,.hero,.section,.cta){background:#000!important;color:#fff!important;border-color:#fff!important}
+.a11y-contrast :is(main,header,footer) a{color:#ffe600!important}
+.a11y-reduce-motion *, .a11y-reduce-motion *::before,.a11y-reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+.a11y-dialog :focus-visible,.a11y-launch:focus-visible{outline:3px solid #c07800;outline-offset:3px}
+.a11y-scaled [style*="--a11y-base-size"]{font-size:calc(var(--a11y-base-size) * var(--a11y-scale))!important}
+@media(max-width:600px){.a11y-launch{right:12px;bottom:12px}.a11y-dialog{right:12px;bottom:72px}}
