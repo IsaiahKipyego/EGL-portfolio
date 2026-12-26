@@ -57,6 +57,11 @@ def seed(bootstrap_super_admin=True, quiet=False):
             for column in ("seo_title", "seo_description"):
                 if column not in columns:
                     db.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT")
+        for table in ("services", "projects", "posts"):
+            db.execute(f"""UPDATE {table} SET slug=trim(slug), updated_at=CURRENT_TIMESTAMP
+                WHERE slug != trim(slug) AND trim(slug) != ''
+                AND NOT EXISTS (SELECT 1 FROM {table} AS other
+                                WHERE other.id != {table}.id AND other.slug=trim({table}.slug))""")
         db.execute("""UPDATE site_settings SET seo_base_url='https://egl.eastwoodphoneaccessories.co.ke'
                       WHERE rtrim(seo_base_url, '/')='http://egl.eastwoodphoneaccessories.co.ke'""")
         settings_columns = {row[1] for row in db.execute("PRAGMA table_info(site_settings)")}

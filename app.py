@@ -33,7 +33,7 @@ def link(url, label, cls=""):
 
 
 def slug_url(prefix, slug):
-    return prefix + quote(str(slug or ""), safe="")
+    return prefix + quote(str(slug or "").strip(), safe="()")
 
 
 def parse_tags(raw):
@@ -489,7 +489,7 @@ def page_metadata(settings, path, explicit_title=None):
                     image = item.get("cover") or image
                 break
     base = base_url(settings.get("seo_base_url"))
-    canonical = base + path if base and public else ""
+    canonical = base + quote(path.rstrip(), safe="/()") if base and public else ""
     if image and base:
         image = urljoin(base + "/", image)
     elif image and not image.startswith(("https://", "http://")):

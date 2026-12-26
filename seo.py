@@ -58,7 +58,7 @@ def sitemap_xml(base, collections):
     for prefix, records in collections:
         for record in records:
             if record.get("slug"):
-                paths[prefix + quote(record["slug"], safe="")] = record.get("updated_at") or ""
+                paths[prefix + quote(str(record["slug"]).strip(), safe="()")] = record.get("updated_at") or ""
     for path, updated in paths.items():
         entry = ET.SubElement(root, "url")
         ET.SubElement(entry, "loc").text = base + path
